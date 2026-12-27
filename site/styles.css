@@ -663,3 +663,42 @@ h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
   text-decoration: underline;
   cursor: pointer;
 }
+
+/* Svarskjemaet */
+.rsvp { max-width: var(--measure); margin: 1.5rem auto 0; text-align: left; }
+.rsvp__form { display: grid; gap: 1.25rem; }
+.rsvp__group { display: grid; gap: 0.9rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.rsvp__group legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+.rsvp__row { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.rsvp__field { display: grid; gap: 0.3rem; font-size: 0.85rem; color: var(--ink-soft); }
+.rsvp__field input,
+.rsvp__field select,
+.rsvp__field textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem; /* 16 px hindrer at iPhone zoomer inn på feltet */
+}
+.rsvp__field textarea { resize: vertical; }
+.rsvp__field input:focus,
+.rsvp__field select:focus,
+.rsvp__field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rsvp__choice { display: flex; gap: 0.6rem; align-items: baseline; color: var(--ink); cursor: pointer; }
+.rsvp__choice input { accent-color: var(--accent); }
+.section .rsvp__choice-row,
+.section .rsvp__actions { margin: 0; }
+.section .rsvp__status { margin: 0; color: var(--accent); }
+.section .rsvp__thanks { color: var(--ink); text-align: center; }
+.rsvp__thanks:focus { outline: none; }
+.rsvp .button:disabled { opacity: 0.6; cursor: progress; }
+.rsvp__trap { position: absolute; left: -100vw; width: 1px; height: 1px; opacity: 0; }

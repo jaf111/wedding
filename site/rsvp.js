@@ -1,0 +1,125 @@
+// Svarskjemaet på forsiden. Svarene sendes til et Apps Script i et Google-regneark
+// (se scripts/rsvp-sheet.gs), som skriver én rad per person.
+//
+// Skjemaet er låst bak invitasjonskoden. Koden står ikke her eller noe annet sted i repoet:
+// den ligger i Apps Script, som sjekker den både når skjemaet åpnes og når svaret sendes.
+// Det er altså regnearket som avviser svar uten riktig kode, ikke denne filen.
+(function () {
+  'use strict';
+
+  // Adressen til Apps Script-utplasseringen (slutter på /exec). Så lenge den er tom, er
+  // skjemaet ikke koblet til, og siden viser bare teksten om at svarskjemaet kommer.
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbxYHCIYQnhFotRqI28n0q19Bpj0axuJmZFIrHihuB-uxpL9i0W8R7AY4LwXEjjt9_Zv/exec';
+
+  const waiting = document.getElementById('svar-venter');
+  const box = document.getElementById('svar-skjema');
+  const gate = document.getElementById('svar-kode');
+  const form = document.getElementById('svar-svar');
+  const thanks = document.getElementById('svar-takk');
+  const wrong = document.getElementById('svar-feil-kode');
+  const failed = [...document.querySelectorAll('[data-svar-feil]')];
+  if (!ENDPOINT || !box || !gate || !form || !thanks || !wrong) return;
+
+  const food = document.getElementById('svar-mat');
+  const plusChoice = document.getElementById('svar-folge-valg');
+  const plus = document.getElementById('svar-folge');
+  let code = '';
+
+  if (waiting) waiting.hidden = true;
+  box.hidden = false;
+
+  async function send(body) {
+    // text/plain gjør at nettleseren sender uten forhåndsspørring, som Apps Script ikke svarer på.
+    const response = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(body),
+    });
+    if (!response.ok) throw new Error('Svarte ' + response.status);
+    return response.json();
+  }
+
+  function busy(target, on) {
+    const button = target.querySelector('button[type="submit"]');
+    if (button) button.disabled = on;
+  }
+
+  function showError(on) {
+    for (const node of failed) node.hidden = !on;
+  }
+
+  gate.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (!gate.reportValidity()) return;
+    wrong.hidden = true;
+    showError(false);
+    busy(gate, true);
+    const typed = gate.elements.code.value.trim();
+    try {
+      const result = await send({ action: 'check', code: typed });
+      if (result.ok) {
+        code = typed;
+        gate.hidden = true;
+        form.hidden = false;
+        form.elements.first.focus();
+      } else {
+        wrong.hidden = false;
+      }
+    } catch (error) {
+      showError(true);
+    }
+    busy(gate, false);
+  });
+
+  // Mat og følge gjelder bare dem som kommer. Skjulte felt slås av, så de ikke kreves utfylt.
+  function update() {
+    const coming = form.elements.attending.value === 'ja';
+    food.hidden = !coming;
+    food.disabled = !coming;
+    plusChoice.hidden = !coming;
+    const bringing = coming && form.elements.bringing.checked;
+    plus.hidden = !bringing;
+    plus.disabled = !bringing;
+  }
+  form.addEventListener('change', update);
+  update();
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    showError(false);
+    busy(form, true);
+    const fields = form.elements;
+    const coming = fields.attending.value === 'ja';
+    const body = {
+      action: 'reply',
+      code: code,
+      lang: document.documentElement.lang,
+      website: fields.website.value,
+      guest: {
+        first: fields.first.value,
+        last: fields.last.value,
+        email: fields.email.value,
+        attending: coming,
+        diet: fields.diet.value,
+        notes: fields.notes.value,
+      },
+      plus: coming && fields.bringing.checked ? {
+        first: fields.plusFirst.value,
+        last: fields.plusLast.value,
+        diet: fields.plusDiet.value,
+        notes: fields.plusNotes.value,
+      } : null,
+    };
+    try {
+      const result = await send(body);
+      if (!result.ok) throw new Error(result.error || 'avvist');
+      form.hidden = true;
+      thanks.hidden = false;
+      thanks.focus();
+    } catch (error) {
+      showError(true);
+    }
+    busy(form, false);
+  });
+})();
