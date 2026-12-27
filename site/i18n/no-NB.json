@@ -101,5 +101,8 @@
   "rsvp.title": "Svar på invitasjonen",
   "rsvp.body": "Svarskjema og svarfrist kommer her når invitasjonene er sendt ut.",
   "footer.date": "23. oktober 2027",
-  "footer.toast": "Skål · Na zdrowie"
+  "footer.toast": "Skål · Na zdrowie",
+  "maps.choose.title": "Hvilken kartapp bruker du?",
+  "maps.choose.note": "Valget huskes på denne telefonen.",
+  "maps.choose.cancel": "Avbryt"
 }

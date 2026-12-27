@@ -6,7 +6,7 @@ Static site for kristinogjan.no, deployed from `jaf111/wedding` to GitHub Pages.
 
 - `site/`: the published site. Plain HTML, CSS and JS with no build step.
 - `site/i18n/` and `site/i18n.js`: translations of the front page and the script that applies them.
-- **Map links:** the links on the front page are plain Google Maps addresses that open in a new tab, on every device. A phone with the Google Maps app opens them there, and otherwise the browser shows the map. A script that switched iPhone and iPad to Apple Maps was removed in December 2026, because it sent iPhone users with Google Maps to the browser.
+- **Map links:** the links on the front page are plain Google Maps addresses that open in a new tab. Android and PC use them as they are: the Google Maps app takes them if installed, and otherwise the browser shows the map. A page cannot see which map apps a phone has, so on iPhone and iPad `site/maps.js` asks once, in the `#map-choice` dialog, "Apple Maps or Google Maps?" and stores the answer in `localStorage` under `map-app`. With "apple" it rewrites the links to `maps.apple.com`. Do not swap links to Apple Maps without asking (that sent iPhone users with Google Maps to the browser), and do not show two links side by side (rejected).
 - `site/icons/` and `site/images/`: the front page's icons (one SVG per icon, white on transparent), the favicon (`icons/favicon.svg`, used by every page) and the photos and crest. The photos are from Unsplash. The maps stay inline in `index.html` because their labels are translated.
 - `site/images/crest.svg`: the Jastrzębiec coat of arms by Tadeusz Gajl from Wikimedia Commons (CC BY-SA 3.0), recoloured to the site colours with the shapes unchanged. Keep the credit line in the footer.
 - `site/hotel.js`: the hotel discount code. It is stored reversed and base64-encoded so it cannot be searched, and is shown when the guest clicks "Vis rabattkode". Never write the code in plain text in the repo.
@@ -34,7 +34,7 @@ The front page (`site/index.html`) is available in Norwegian, Polish and English
 - **Enforced by the pipeline:** `scripts/check_i18n.py` fails the deploy if the files have different keys, a text is empty, a key in the HTML is missing from the files, or the Norwegian HTML text differs from `no-NB.json`.
 - **Not translated:** names of people and places (Bakke kirke, Lerflaten gård, Nidelva and so on).
 - **Map labels:** text inside the SVG maps has little room. Keep translations short and check that they stay inside the map; `story.second.label` and `story.date.label` exist because the full Polish titles did not fit.
-- **CSP:** the front page allows `script-src 'self'` and `connect-src 'self'` for this. Keep scripts in files; inline scripts are blocked.
+- **CSP:** the front page allows `script-src 'self'` and `connect-src 'self'` for this. Keep scripts in files; inline scripts are blocked. The only outside script is the GoatCounter visitor counter (`gc.zgo.at/count.js`, no cookies), which reports to `jaf111.goatcounter.com`.
 
 ## Environment (Windows)
 

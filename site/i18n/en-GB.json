@@ -101,5 +101,8 @@
   "rsvp.title": "Reply to your invitation",
   "rsvp.body": "The reply form and the reply-by date will be added here once the invitations have been sent.",
   "footer.date": "23 October 2027",
-  "footer.toast": "Cheers · Skål · Na zdrowie"
+  "footer.toast": "Cheers · Skål · Na zdrowie",
+  "maps.choose.title": "Which maps app do you use?",
+  "maps.choose.note": "Your choice is remembered on this phone.",
+  "maps.choose.cancel": "Cancel"
 }

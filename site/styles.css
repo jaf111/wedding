@@ -628,3 +628,38 @@ h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
 .footer__credit { font-size: 0.7rem; color: var(--ink-soft); margin: 1.5rem 0 0; }
 .footer__credit a { color: inherit; text-underline-offset: 3px; }
 .footer__crest { height: auto; }
+
+/* Valg av kartapp. Vises bare på iPhone og iPad, første gang man trykker på en kartlenke. */
+.mapchoice {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.5rem;
+  width: min(22rem, calc(100vw - 2rem));
+  text-align: center;
+}
+.mapchoice::backdrop { background: rgba(30, 24, 18, 0.55); }
+.mapchoice h2 { font-family: var(--serif); font-size: 1.5rem; font-weight: 500; line-height: 1.25; margin: 0 0 0.4rem; }
+.mapchoice p { margin: 0 0 1rem; color: var(--ink-soft); font-size: 0.9rem; }
+.mapchoice__apps { display: grid; gap: 0.6rem; }
+.mapchoice__apps a {
+  display: block;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 1rem;
+  text-decoration: none;
+}
+.mapchoice__apps a:hover { background: var(--ink); color: var(--paper); }
+.mapchoice button {
+  background: none;
+  border: 0;
+  padding: 0.3rem;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+}

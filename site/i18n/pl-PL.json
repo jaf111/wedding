@@ -101,5 +101,8 @@
   "rsvp.title": "Potwierdzenie przybycia",
   "rsvp.body": "Formularz i termin potwierdzenia przybycia pojawią się tutaj po rozesłaniu zaproszeń.",
   "footer.date": "23 października 2027",
-  "footer.toast": "Na zdrowie · Skål"
+  "footer.toast": "Na zdrowie · Skål",
+  "maps.choose.title": "Której aplikacji z mapami używasz?",
+  "maps.choose.note": "Wybór zostanie zapamiętany na tym telefonie.",
+  "maps.choose.cancel": "Anuluj"
 }

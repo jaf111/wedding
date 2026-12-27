@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Sikkerhet: siden laster bare egne filer (stilark, språkskriptet og språkfilene), skrifter fra Bunny og bilder fra Unsplash -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://gc.zgo.at; connect-src 'self' https://jaf111.goatcounter.com/count; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Kristin og Jan</title>
   <meta name="description" content="Vi gifter oss 23. oktober 2027. Her finner du program, kart og hotell for bryllupshelgen.">
@@ -14,9 +14,12 @@
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=cormorant-garamond:400,400i,500|inter:400,500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=9">
-  <script src="i18n.js?v=9" defer></script>
+  <link rel="stylesheet" href="styles.css?v=10">
+  <script src="i18n.js?v=10" defer></script>
+  <script src="maps.js?v=4" defer></script>
   <script src="hotel.js?v=1" defer></script>
+  <!-- Besøksteller uten informasjonskapsler (GoatCounter) -->
+  <script data-goatcounter="https://jaf111.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
   <a data-i18n="skip" class="skip" href="#innhold">Hopp til innhold</a>
@@ -490,5 +493,16 @@
     <p data-i18n="footer.toast" class="footer__toast">Skål · Na zdrowie</p>
     <p class="footer__credit"><span data-i18n="footer.credit">Våpenet Jastrzębiec er tegnet av Tadeusz Gajl. Fargene er endret.</span> <a href="https://commons.wikimedia.org/wiki/File:Jastrz%C4%99biec_herb.svg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></p>
   </footer>
+
+  <!-- Vises bare på iPhone og iPad, første gang gjesten trykker på en kartlenke. Se maps.js. -->
+  <dialog class="mapchoice" id="map-choice" aria-labelledby="map-choice-title">
+    <h2 id="map-choice-title" data-i18n="maps.choose.title">Hvilken kartapp bruker du?</h2>
+    <p data-i18n="maps.choose.note">Valget huskes på denne telefonen.</p>
+    <p class="mapchoice__apps">
+      <a data-app="apple" target="_blank" rel="noopener noreferrer">Apple Maps</a>
+      <a data-app="google" target="_blank" rel="noopener noreferrer">Google Maps</a>
+    </p>
+    <button type="button" data-close data-i18n="maps.choose.cancel">Avbryt</button>
+  </dialog>
 </body>
 </html>
