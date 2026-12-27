@@ -1,22 +1,68 @@
-// Tar imot svar fra svarskjemaet på kristinogjan.no og skriver dem inn i regnearket.
+// Tar imot svar fra svarskjemaet på kristinogjan.no, skriver dem inn i regnearket
+// og sender gjesten en e-post med takk og en oppsummering av svaret.
 //
 // Skriptet limes inn i regnearket (Utvidelser → Apps Script) og kjører i eierens Google-konto.
 // Denne filen i repoet er bare en kopi til referanse; den brukes ikke av nettsiden.
+// Etter en endring: lim inn på nytt, og velg Implementer → Administrer implementeringer →
+// rediger → Ny versjon. Da beholdes den samme adressen.
 //
 // Invitasjonskoden står IKKE her. Den legges inn i Apps Script under
 // Prosjektinnstillinger → Skriptegenskaper, med navnet KODE. Slik havner den aldri i repoet.
 //
-// Hver person får sin egen rad, så det er lett å telle gjester og kosthold.
+// Hver person får sin egen rad, så det er lett å telle gjester og matbehov.
 // Følget (+1) får en egen rad, med navnet på gjesten i kolonnen «Følge til».
 
 const SHEET_NAME = 'rsvp'; // navnet på fanen i regnearket
+const SITE = 'https://kristinogjan.no/';
 const HEADERS = [
   'Svardato', 'Fornavn', 'Etternavn', 'E-post', 'Kommer',
   'Kosthold', 'Allergier og andre matnotater', 'Følge til', 'Språk',
 ];
 // Andre skrivemåter som godtas for en overskrift som allerede står i regnearket.
 const ALIASES = { 'e-post': ['email', 'e-mail', 'epost'] };
-const DIETS = ['Spiser alt', 'Vegetar', 'Vegansk', 'Pescetar'];
+// Verdiene skjemaet sender, uansett hvilket språk gjesten ser.
+const EATS_ALL = 'Spiser alt';
+const HAS_NEEDS = 'Har matbehov';
+
+// Tekstene i e-posten til gjesten. Språket følger språket gjesten så siden på.
+const MAIL = {
+  nb: {
+    subject: 'Takk for svaret ditt',
+    hello: 'Hei',
+    thanks: 'Takk for at du svarte på invitasjonen til bryllupet vårt. Dette har vi fått:',
+    coming: 'Kommer', yes: 'Ja', no: 'Nei',
+    food: 'Mat', all: 'Spiser alt',
+    plus: 'Følge',
+    change: 'Må du endre noe, kan du sende et nytt svar på nettsiden. Det siste svaret gjelder.',
+    site: 'Program, kart og hotell finner du her:',
+    bye: 'Hilsen Kristin og Jan',
+    query: '',
+  },
+  en: {
+    subject: 'Thank you for your reply',
+    hello: 'Hi',
+    thanks: 'Thank you for replying to our wedding invitation. This is what we have received:',
+    coming: 'Coming', yes: 'Yes', no: 'No',
+    food: 'Food', all: 'Eats everything',
+    plus: 'Guest',
+    change: 'If anything changes, just send a new reply on the website. The latest one counts.',
+    site: 'You can find the programme, maps and hotel here:',
+    bye: 'Best wishes, Kristin and Jan',
+    query: '?lang=en',
+  },
+  pl: {
+    subject: 'Dziękujemy za odpowiedź',
+    hello: 'Cześć',
+    thanks: 'Dziękujemy za odpowiedź na zaproszenie na nasz ślub. Oto, co do nas dotarło:',
+    coming: 'Obecność', yes: 'Tak', no: 'Nie',
+    food: 'Jedzenie', all: 'Je wszystko',
+    plus: 'Osoba towarzysząca',
+    change: 'Jeśli coś się zmieni, wyślij nową odpowiedź na stronie. Liczy się ostatnia.',
+    site: 'Program, mapy i hotel znajdziesz tutaj:',
+    bye: 'Pozdrawiamy, Kristin i Jan',
+    query: '?lang=pl',
+  },
+};
 
 function doPost(e) {
   let data;
@@ -44,23 +90,22 @@ function doPost(e) {
   }
   const coming = guest.attending === true;
   const now = new Date();
-  const lang = tidy(data.lang, 5);
+  const lang = MAIL[data.lang] ? data.lang : 'nb';
+
+  const food = coming ? meal(guest) : { diet: '', notes: '' };
+  if (!food) return reply({ ok: false, error: 'fields' });
 
   // Samme rekkefølge som HEADERS.
-  const people = [[
-    now, first, last, email, coming ? 'Ja' : 'Nei',
-    coming ? diet(guest.diet) : '', coming ? tidy(guest.notes, 600) : '', '', lang,
-  ]];
+  const people = [[now, first, last, email, coming ? 'Ja' : 'Nei', food.diet, food.notes, '', lang]];
 
-  const plus = data.plus;
-  if (coming && plus) {
-    const plusFirst = tidy(plus.first, 80);
-    const plusLast = tidy(plus.last, 80);
-    if (!plusFirst || !plusLast) return reply({ ok: false, error: 'fields' });
-    people.push([
-      now, plusFirst, plusLast, '', 'Ja',
-      diet(plus.diet), tidy(plus.notes, 600), first + ' ' + last, lang,
-    ]);
+  let companion = null;
+  if (coming && data.plus) {
+    const plusFirst = tidy(data.plus.first, 80);
+    const plusLast = tidy(data.plus.last, 80);
+    const plusFood = meal(data.plus);
+    if (!plusFirst || !plusLast || !plusFood) return reply({ ok: false, error: 'fields' });
+    companion = { name: plusFirst + ' ' + plusLast, food: plusFood };
+    people.push([now, plusFirst, plusLast, '', 'Ja', plusFood.diet, plusFood.notes, first + ' ' + last, lang]);
   }
 
   const lock = LockService.getScriptLock();
@@ -79,7 +124,44 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+
+  // Svaret er lagret. Går e-posten galt (feil adresse, dagskvoten er brukt opp), skal gjesten
+  // likevel få beskjed om at svaret kom fram.
+  try {
+    confirm(lang, email, first, coming, food, companion);
+  } catch (err) {
+    console.error('E-posten ble ikke sendt: ' + err);
+  }
   return reply({ ok: true });
+}
+
+// Sender takk og oppsummering til gjesten. Avsenderen er Google-kontoen som eier skriptet.
+function confirm(lang, email, first, coming, food, companion) {
+  const t = MAIL[lang];
+  const lines = [
+    t.hello + ' ' + plain(first) + '!',
+    '',
+    t.thanks,
+    '',
+    t.coming + ': ' + (coming ? t.yes : t.no),
+  ];
+  if (coming) {
+    lines.push(t.food + ': ' + (food.notes ? plain(food.notes) : t.all));
+    if (companion) {
+      lines.push(t.plus + ': ' + plain(companion.name));
+      lines.push(t.food + ' (' + plain(companion.name) + '): ' + (companion.food.notes ? plain(companion.food.notes) : t.all));
+    }
+  }
+  lines.push('', t.change, '', t.site, SITE + t.query, '', t.bye);
+  MailApp.sendEmail({ to: email, subject: t.subject, body: lines.join('\n'), name: 'Kristin og Jan' });
+}
+
+// Mat for én person: «Spiser alt», eller «Har matbehov» med en merknad som må være fylt ut.
+// Gir null når merknaden mangler.
+function meal(person) {
+  if (tidy(person.diet, 40) !== HAS_NEEDS) return { diet: EATS_ALL, notes: '' };
+  const notes = tidy(person.notes, 600);
+  return notes ? { diet: HAS_NEEDS, notes: notes } : null;
 }
 
 // Finner kolonnen til hver overskrift i rad 1, uansett rekkefølge og store eller små bokstaver.
@@ -101,11 +183,6 @@ function columns(sheet) {
   });
 }
 
-function diet(value) {
-  const text = tidy(value, 40);
-  return DIETS.indexOf(text) === -1 ? DIETS[0] : text;
-}
-
 // Gjør om til ren tekst med makslengde. Tekst som begynner med =, +, - eller @ kunne blitt
 // tolket som en formel i regnearket, så den får en apostrof foran.
 function tidy(value, max) {
@@ -114,6 +191,18 @@ function tidy(value, max) {
   return /^[=+\-@]/.test(text) ? "'" + text : text;
 }
 
+// Fjerner apostrofen som tidy() setter foran, før teksten brukes i e-posten.
+function plain(text) {
+  return String(text).replace(/^'(?=[=+\-@])/, '');
+}
+
 function reply(body) {
   return ContentService.createTextOutput(JSON.stringify(body)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Kjør denne én gang med «Kjør» i Apps Script etter at skriptet er limt inn.
+// Da spør Google om lov til å sende e-post, og du får en prøve-e-post til deg selv.
+function test() {
+  const me = Session.getActiveUser().getEmail();
+  confirm('nb', me, 'Prøve', true, { diet: HAS_NEEDS, notes: 'Nøtter' }, { name: 'Ola Hansen', food: { diet: EATS_ALL, notes: '' } });
 }

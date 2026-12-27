@@ -71,6 +71,12 @@
     busy(gate, false);
   });
 
+  function notes(choice, field, wrapper) {
+    const needs = choice.value === 'Har matbehov';
+    wrapper.hidden = !needs;
+    field.disabled = !needs;
+  }
+
   // Mat og følge gjelder bare dem som kommer. Skjulte felt slås av, så de ikke kreves utfylt.
   function update() {
     const coming = form.elements.attending.value === 'ja';
@@ -80,6 +86,9 @@
     const bringing = coming && form.elements.bringing.checked;
     plus.hidden = !bringing;
     plus.disabled = !bringing;
+    // Fritekstfeltet vises, og kreves utfylt, bare for den som har allergier eller andre matbehov.
+    notes(form.elements.diet, form.elements.notes, document.getElementById('svar-notater'));
+    notes(form.elements.plusDiet, form.elements.plusNotes, document.getElementById('svar-folge-notater'));
   }
   form.addEventListener('change', update);
   update();
