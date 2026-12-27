@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Sikkerhet: siden laster bare egne filer (stilark, språkskriptet og språkfilene), skrifter fra Bunny og bilder fra Unsplash -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self' https://images.unsplash.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' https://fonts.bunny.net; font-src https://fonts.bunny.net; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Kristin og Jan</title>
   <meta name="description" content="Vi gifter oss 23. oktober 2027. Her finner du program, kart og hotell for bryllupshelgen.">
@@ -14,8 +14,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=cormorant-garamond:400,400i,500|inter:400,500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <script src="i18n.js?v=7" defer></script>
+  <link rel="stylesheet" href="styles.css?v=9">
+  <script src="i18n.js?v=8" defer></script>
   <script src="maps.js?v=1" defer></script>
   <script src="hotel.js?v=1" defer></script>
 </head>
@@ -31,7 +31,7 @@
     </div>
     <!-- Stockfoto (Unsplash). Byttes ut med egne bilder. -->
     <img class="hero__img"
-         src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=2000&q=70"
+         src="images/hero.jpg"
          alt="" fetchpriority="high">
     <div class="hero__shade"></div>
     <div class="hero__text">
@@ -65,7 +65,7 @@
       </p>
       <figure class="crest">
         <div class="crest__mark">
-          <svg viewBox="52 0 100 198" width="64" height="127" role="img" aria-label="Familievåpenet Jastrzębiec: et skjold med en hestesko og et kors, og en hauk over skjoldet" data-i18n-aria-label="crest.alt" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M60.5 31C59.5 27 62 23.5 66 22C70 19.5 76 20 79 23L86 25C96 12 118 5 140 3C138 6 136 7 133 9C138 9 143 10 148 13C144 15 141 16 137 17C141 18 144 20 147 23C142 24 138 24 134 24C137 26 139 28 141 31C133 32 124 32 116 34C124 38 132 42 139 47L130 46L133 51L122 47C117 50 112 52 106 52L104 63L107 68H96L99 63L98 52C91 50 85 45 82 38C80 35 76 33 72 32.5L68 30C65.5 28.5 62.5 29 60.5 31ZM71 24.4a1.2 1.2 0 1 0 0.01 0Z"/><path d="M70 48.6A7 7 0 1 0 79 48.6" stroke-width="2.6"/><path d="M74.5 51.5V56.5M72 54H77M81.5 55L97 59" stroke-width="1.6"/><path d="M84 84H116L119 76L112 79L109 72L104 78L100 70L96 78L91 72L88 79L81 76Z"/><path d="M80 112C80 104 86 102 89 102V92C89 86 111 86 111 92V102C114 102 120 104 120 112M93.5 90V101M98 89V101M102 89V101M106.5 90V101"/><path d="M62 112H138V160C138 180 122 190 100 195C78 190 62 180 62 160Z"/><path d="M84.3 133.2A24.5 24.5 0 1 0 115.7 133.2" stroke-width="10"/><path d="M-2.2 -2.2L-3.6 -9H3.6L2.2 -2.2L9 -3.6V3.6L2.2 2.2L3.6 9H-3.6L-2.2 2.2L-9 3.6V-3.6Z" transform="translate(100 151) scale(1.15)" fill="currentColor" stroke="none"/></svg>
+          <img src="images/crest.svg" width="120" height="167" alt="Familievåpenet Jastrzębiec: et skjold med en hestesko og et kors, og en hauk over skjoldet" data-i18n-aria-label="crest.alt">
         </div>
       </figure>
     </section>
@@ -141,7 +141,7 @@
     </section>
 
     <section class="band" aria-hidden="true">
-      <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=2000&q=70"
+      <img src="images/band.jpg"
            alt="" loading="lazy">
     </section>
 
@@ -303,7 +303,7 @@
           </div>
         </li>
         <li class="place">
-          <span class="pin pin--plane" aria-hidden="true"><svg viewBox="-12 -12 24 24" width="16" height="16"><path fill="currentColor" d="M0 -10L2.5 -3L10 2V4L2.5 2.5L2 7.5L4.5 9.5V10.5L0 9.5L-4.5 10.5V9.5L-2 7.5L-2.5 2.5L-10 4V2L-2.5 -3Z"/></svg></span>
+          <span class="pin pin--plane" aria-hidden="true"><img src="icons/plane.svg" width="16" height="16" alt=""></span>
           <div>
             <h3 data-i18n="place.airport.title">Trondheim lufthavn Værnes</h3>
             <p data-i18n="place.airport.body">Flyplassen ligger i Stjørdal, omtrent en halv time fra Trondheim sentrum.</p>
@@ -373,7 +373,7 @@
 
       <ol class="places">
         <li class="place">
-          <span class="pin pin--icon pin--story" aria-hidden="true"><svg viewBox="-12 -12 24 24" width="16" height="16"><path fill="currentColor" d="M-9 9V0C-9 -5 -5 -7 0 -7C5 -7 9 -5 9 0V9H3V4H-3V9ZM-0.8 -11H0.8V-7H-0.8ZM0.8 -11L5 -9.5L0.8 -8Z"/></svg></span>
+          <span class="pin pin--icon pin--story" aria-hidden="true"><img src="icons/building.svg" width="16" height="16" alt=""></span>
           <div>
             <h3 data-i18n="story.first.title">Første møte</h3>
             <p data-i18n="story.first.body">Her møttes Kristin og Jan for aller første gang. Ingen av dem ante at det skulle ende med bryllup.</p>
@@ -381,7 +381,7 @@
           </div>
         </li>
         <li class="place">
-          <span class="pin pin--icon pin--story" aria-hidden="true"><svg viewBox="-12 -12 24 24" width="16" height="16"><path fill="currentColor" d="M0 -9L9 -1H6V8H2V3H-2V8H-6V-1H-9Z"/></svg></span>
+          <span class="pin pin--icon pin--story" aria-hidden="true"><img src="icons/house.svg" width="16" height="16" alt=""></span>
           <div>
             <h3 data-i18n="story.second.title">Andre møte</h3>
             <p data-i18n="story.second.body">På en fest her hadde de sin første ordentlige samtale, og Jan tok mot til seg og spurte Kristin ut på date. Heldigvis sa hun ja.</p>
@@ -389,7 +389,7 @@
           </div>
         </li>
         <li class="place">
-          <span class="pin pin--icon pin--story" aria-hidden="true"><svg viewBox="-12 -12 24 24" width="16" height="16"><path fill="currentColor" d="M-8 -2H6V3C6 7 3 9 -1 9C-5 9 -8 7 -8 3ZM6 -1H8C10.5 -1 10.5 5 8 5H6V3.2H7.6C8.4 3.2 8.4 0.8 7.6 0.8H6ZM-4 -9C-2.5 -7.5 -5.5 -6 -4 -4H-2.6C-4.1 -6 -1.1 -7.5 -2.6 -9ZM1 -9C2.5 -7.5 -0.5 -6 1 -4H2.4C0.9 -6 3.9 -7.5 2.4 -9Z"/></svg></span>
+          <span class="pin pin--icon pin--story" aria-hidden="true"><img src="icons/coffee.svg" width="16" height="16" alt=""></span>
           <div>
             <h3 data-i18n="story.date.title">Første date</h3>
             <p data-i18n="story.date.body">Her hadde Jan og Kristin sin første date, over en kopp kaffe. Kaffen må ha vært god, for det ble flere dater.</p>
@@ -397,7 +397,7 @@
           </div>
         </li>
         <li class="place">
-          <span class="pin pin--icon" aria-hidden="true"><svg viewBox="-12 -12 24 24" width="16" height="16"><path fill="currentColor" d="M0 -10L3 -4V1H9V9H-9V1H-3V-4Z"/></svg></span>
+          <span class="pin pin--icon" aria-hidden="true"><img src="icons/cathedral.svg" width="16" height="16" alt=""></span>
           <div>
             <h3>Nidarosdomen</h3>
             <p data-i18n="story.cathedral.body">Katedralen sør i Midtbyen.</p>
@@ -405,7 +405,7 @@
           </div>
         </li>
         <li class="place">
-          <span class="pin pin--icon" aria-hidden="true"><svg viewBox="-12 -12 24 24" width="16" height="16"><path fill="currentColor" d="M-9 9V-3L-6 -8H6L9 -3V9H6V-2H-6V9Z"/></svg></span>
+          <span class="pin pin--icon" aria-hidden="true"><img src="icons/bridge.svg" width="16" height="16" alt=""></span>
           <div>
             <h3>Gamle Bybro</h3>
             <p data-i18n="story.bridge.body">Brua mellom Midtbyen og Bakklandet, også kalt Lykkens portal.</p>
@@ -413,7 +413,7 @@
           </div>
         </li>
         <li class="place">
-          <span class="pin pin--icon" aria-hidden="true"><svg viewBox="-12 -12 24 24" width="16" height="16"><path fill="currentColor" d="M0 -9L9 -1H6V8H-6V-1H-9Z"/></svg></span>
+          <span class="pin pin--icon" aria-hidden="true"><img src="icons/house-plain.svg" width="16" height="16" alt=""></span>
           <div>
             <h3>Bakklandet</h3>
             <p data-i18n="story.bakklandet.body">Trehusene og brosteinsgatene på østsiden av Nidelva.</p>
@@ -421,7 +421,7 @@
           </div>
         </li>
         <li class="place">
-          <span class="pin pin--icon" aria-hidden="true"><svg viewBox="-12 -12 24 24" width="16" height="16"><path fill="currentColor" d="M0 -7L10 -2L0 3L-10 -2ZM-6 1.5V5.5C-3 8.5 3 8.5 6 5.5V1.5L0 4.8Z"/></svg></span>
+          <span class="pin pin--icon" aria-hidden="true"><img src="icons/university.svg" width="16" height="16" alt=""></span>
           <div>
             <h3>NTNU Gløshaugen</h3>
             <p data-i18n="story.ntnu.body">Universitetet på høyden sør for sentrum.</p>
@@ -485,10 +485,11 @@
   </main>
 
   <footer class="footer">
-    <svg class="footer__crest" viewBox="52 0 100 198" width="42" height="83" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M60.5 31C59.5 27 62 23.5 66 22C70 19.5 76 20 79 23L86 25C96 12 118 5 140 3C138 6 136 7 133 9C138 9 143 10 148 13C144 15 141 16 137 17C141 18 144 20 147 23C142 24 138 24 134 24C137 26 139 28 141 31C133 32 124 32 116 34C124 38 132 42 139 47L130 46L133 51L122 47C117 50 112 52 106 52L104 63L107 68H96L99 63L98 52C91 50 85 45 82 38C80 35 76 33 72 32.5L68 30C65.5 28.5 62.5 29 60.5 31ZM71 24.4a1.2 1.2 0 1 0 0.01 0Z"/><path d="M70 48.6A7 7 0 1 0 79 48.6" stroke-width="2.6"/><path d="M74.5 51.5V56.5M72 54H77M81.5 55L97 59" stroke-width="1.6"/><path d="M84 84H116L119 76L112 79L109 72L104 78L100 70L96 78L91 72L88 79L81 76Z"/><path d="M80 112C80 104 86 102 89 102V92C89 86 111 86 111 92V102C114 102 120 104 120 112M93.5 90V101M98 89V101M102 89V101M106.5 90V101"/><path d="M62 112H138V160C138 180 122 190 100 195C78 190 62 180 62 160Z"/><path d="M84.3 133.2A24.5 24.5 0 1 0 115.7 133.2" stroke-width="10"/><path d="M-2.2 -2.2L-3.6 -9H3.6L2.2 -2.2L9 -3.6V3.6L2.2 2.2L3.6 9H-3.6L-2.2 2.2L-9 3.6V-3.6Z" transform="translate(100 151) scale(1.15)" fill="currentColor" stroke="none"/></svg>
+    <img class="footer__crest" src="images/crest.svg" width="64" height="89" alt="" loading="lazy">
     <p class="footer__names">Kristin <span class="amp">&amp;</span> Jan</p>
     <p data-i18n="footer.date" class="footer__meta">23. oktober 2027</p>
     <p data-i18n="footer.toast" class="footer__toast">Skål · Na zdrowie</p>
+    <p class="footer__credit"><span data-i18n="footer.credit">Våpenet Jastrzębiec er tegnet av Tadeusz Gajl. Fargene er endret.</span> <a href="https://commons.wikimedia.org/wiki/File:Jastrz%C4%99biec_herb.svg" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></p>
   </footer>
 </body>
 </html>

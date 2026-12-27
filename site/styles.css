@@ -502,7 +502,7 @@ h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
 .crest { margin: 2.5rem auto 0; text-align: center; color: var(--ochre); }
 .crest__mark { display: flex; align-items: center; justify-content: center; gap: 1.1rem; }
 .crest__mark::before, .crest__mark::after { content: ""; width: 2.6rem; height: 1px; background: currentColor; }
-.crest svg { display: block; }
+.crest img { display: block; height: auto; }
 .crest figcaption {
   margin-top: 0.8rem;
   font-family: var(--sans);
@@ -623,3 +623,8 @@ h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
 
 /* Skjulte elementer skal være skjult også når de har egen display-regel */
 [hidden] { display: none !important; }
+
+/* Kreditering av våpenet nederst på siden */
+.footer__credit { font-size: 0.7rem; color: var(--ink-soft); margin: 1.5rem 0 0; }
+.footer__credit a { color: inherit; text-underline-offset: 3px; }
+.footer__crest { height: auto; }
