@@ -11,7 +11,7 @@ Static site for kristinogjan.no, deployed from `jaf111/wedding` to GitHub Pages.
 - `site/images/crest.svg`: the Jastrzębiec coat of arms by Tadeusz Gajl from Wikimedia Commons (CC BY-SA 3.0), recoloured to the site colours with the shapes unchanged. Keep the credit line in the footer.
 - `site/hotel.js`: the hotel discount code. It is stored reversed and base64-encoded so it cannot be searched, and is shown when the guest clicks "Vis rabattkode". Never write the code in plain text in the repo.
 - `site/venue/`: 3D planner of låven at Lerflaten gård (Three.js r160 via an import map from jsDelivr). Not linked from the front page, and marked noindex.
-- `scripts/`: `serve.ps1` (local preview), `check-telenor.ps1`, and the checks the pipeline runs.
+- `scripts/`: `serve.ps1` (local preview) and the checks the pipeline runs.
 - `.github/workflows/deploy.yml`: every push to `main` runs the checks, deploys and smoke tests the live address.
 
 ## Working rules
@@ -42,7 +42,6 @@ The front page (`site/index.html`) is available in Norwegian, Polish and English
 - `gh` is at `/c/Program Files/GitHub CLI/gh.exe`.
 - `git fetch origin main` works; fetching all refs fails with "Filename too long".
 - A large first push may need `git -c http.postBuffer=157286400 push origin main`.
-- The home network's Telenor DNS blocked the domain while it was new. To check the live site regardless, use `curl --resolve kristinogjan.no:443:185.199.108.153 https://kristinogjan.no/...`.
 - After perl or sed edits with non-ASCII text, run `iconv -f utf-8 -t utf-8 <file> >/dev/null` to confirm the file is still valid UTF-8.
 - To get stills from a video without ffmpeg, use `Windows.Media.Editing.MediaComposition.GetThumbnailAsync` from PowerShell. Add the clip with `[System.Collections.Generic.ICollection[Windows.Media.Editing.MediaClip]].GetMethod('Add').Invoke($comp.Clips, @($clip))`.
 
