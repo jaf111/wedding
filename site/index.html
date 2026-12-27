@@ -14,12 +14,12 @@
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=cormorant-garamond:400,400i,500|inter:400,500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script src="reload.js?v=1" defer></script>
-  <script src="i18n.js?v=13" defer></script>
+  <script src="i18n.js?v=14" defer></script>
   <script src="maps.js?v=4" defer></script>
   <script src="hotel.js?v=1" defer></script>
-  <script src="rsvp.js?v=2" defer></script>
+  <script src="rsvp.js?v=3" defer></script>
   <script src="track.js?v=1" defer></script>
   <!-- Besøksteller uten informasjonskapsler (GoatCounter) -->
   <script data-goatcounter="https://jaf111.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -537,12 +537,10 @@
             </label>
           </fieldset>
 
-          <p class="rsvp__choice-row" id="svar-folge-valg" hidden>
+          <fieldset class="rsvp__group" id="svar-folge-valg" hidden>
+            <legend data-i18n="rsvp.plus.title">Følge</legend>
             <label class="rsvp__choice"><input name="bringing" type="checkbox"> <span data-i18n="rsvp.plus">Jeg tar med følge</span></label>
-          </p>
-
-          <fieldset class="rsvp__group" id="svar-folge" hidden>
-            <legend data-i18n="rsvp.plus.title">Om følget ditt</legend>
+            <fieldset class="rsvp__group rsvp__group--inner" id="svar-folge" hidden>
             <div class="rsvp__row">
               <label class="rsvp__field">
                 <span data-i18n="rsvp.first">Fornavn</span>
@@ -553,12 +551,14 @@
                 <input name="plusLast" type="text" maxlength="80" required>
               </label>
             </div>
+            <p data-i18n="rsvp.food" class="rsvp__sub">Maten</p>
             <label class="rsvp__choice"><input name="plusDiet" type="radio" value="Spiser alt" required> <span data-i18n="rsvp.diet.all">Spiser alt</span></label>
             <label class="rsvp__choice"><input name="plusDiet" type="radio" value="Har matbehov"> <span data-i18n="rsvp.diet.needs">Har allergier eller andre matbehov</span></label>
             <label class="rsvp__field" id="svar-folge-notater" hidden>
               <span data-i18n="rsvp.allergies">Allergier og andre matnotater</span>
               <textarea name="plusNotes" rows="3" maxlength="600" required></textarea>
             </label>
+            </fieldset>
           </fieldset>
 
           <!-- Felle for roboter: mennesker ser ikke feltet og lar det stå tomt. -->

@@ -83,6 +83,7 @@
     food.hidden = !coming;
     food.disabled = !coming;
     plusChoice.hidden = !coming;
+    plusChoice.disabled = !coming;
     const bringing = coming && form.elements.bringing.checked;
     plus.hidden = !bringing;
     plus.disabled = !bringing;
