@@ -51,6 +51,12 @@ async function apply(lang) {
     const text = strings[node.dataset.i18nAriaLabel];
     if (typeof text === 'string') node.setAttribute('aria-label', text);
   }
+  // Lenker til sider som finnes på flere språk: norsk adresse i HTML-en, og engelsk adresse
+  // i data-href-en for både engelsk og polsk visning (Scandic har ikke polske sider).
+  for (const link of document.querySelectorAll('a[data-href-en]')) {
+    if (!link.dataset.hrefNo) link.dataset.hrefNo = link.getAttribute('href');
+    link.setAttribute('href', lang === 'no' ? link.dataset.hrefNo : link.dataset.hrefEn);
+  }
   if (typeof strings['meta.title'] === 'string') document.title = strings['meta.title'];
   const description = document.querySelector('meta[name="description"]');
   if (description && typeof strings['meta.description'] === 'string') description.content = strings['meta.description'];
