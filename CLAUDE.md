@@ -12,6 +12,7 @@ Static site for kristinogjan.no, deployed from `jaf111/wedding` to GitHub Pages.
 - `site/hotel.js`: the hotel discount code. It is stored reversed and base64-encoded so it cannot be searched, and is shown when the guest clicks "Vis rabattkode". Never write the code in plain text in the repo.
 - `site/rsvp.js` and `scripts/rsvp-sheet.gs`: the reply form in the `#svar` section. `rsvp.js` posts answers to a Google Apps Script bound to Jan's Google Sheet (tab `rsvp`), which writes one row per person. `rsvp-sheet.gs` is a reference copy of that script; changes to it must be pasted into the sheet and redeployed by Jan. The form stays hidden while `ENDPOINT` in `rsvp.js` is empty. The invitation code is checked by the script and stored only in its script property `KODE`: never write the code in the repo.
 - `site/track.js`: counts clicks on the hotel buttons, map links and language buttons as GoatCounter events (no cookies). A `?ref=name` on a shared link shows up as the visit's source in GoatCounter without any code.
+- `site/reload.js`: a full refresh of the front page starts at the top and drops any `#section` from the address. A first visit to a link with a `#section` still scrolls to it.
 - `site/venue/`: 3D planner of låven at Lerflaten gård (Three.js r160 via an import map from jsDelivr). Not linked from the front page, and marked noindex.
 - `scripts/`: `serve.ps1` (local preview) and the checks the pipeline runs.
 - `.github/workflows/deploy.yml`: every push to `main` runs the checks, deploys and smoke tests the live address.
