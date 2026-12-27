@@ -7,7 +7,7 @@ Static site for kristinogjan.no, deployed from `jaf111/wedding` to GitHub Pages.
 - `site/`: the published site. Plain HTML, CSS and JS with no build step.
 - `site/i18n/` and `site/i18n.js`: translations of the front page and the script that applies them.
 - `site/maps.js`: map links on the front page point to Google Maps and open in a new tab; on iPhone and iPad this script switches them to Apple Maps.
-- `site/icons/` and `site/images/`: the front page's icons (one SVG per icon, white on transparent) and its photos and crest. The photos are from Unsplash. The maps stay inline in `index.html` because their labels are translated.
+- `site/icons/` and `site/images/`: the front page's icons (one SVG per icon, white on transparent), the favicon (`icons/favicon.svg`, used by every page) and the photos and crest. The photos are from Unsplash. The maps stay inline in `index.html` because their labels are translated.
 - `site/images/crest.svg`: the Jastrzębiec coat of arms by Tadeusz Gajl from Wikimedia Commons (CC BY-SA 3.0), recoloured to the site colours with the shapes unchanged. Keep the credit line in the footer.
 - `site/hotel.js`: the hotel discount code. It is stored reversed and base64-encoded so it cannot be searched, and is shown when the guest clicks "Vis rabattkode". Never write the code in plain text in the repo.
 - `site/venue/`: 3D planner of låven at Lerflaten gård (Three.js r160 via an import map from jsDelivr). Not linked from the front page, and marked noindex.

@@ -24,7 +24,7 @@ jobs:
 
       - name: Sjekk at nødvendige filer finnes
         run: |
-          for f in index.html 404.html styles.css favicon.svg robots.txt; do
+          for f in index.html 404.html styles.css icons/favicon.svg robots.txt; do
             test -s "site/$f" || { echo "::error::Mangler site/$f"; exit 1; }
           done
 
