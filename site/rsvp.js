@@ -94,11 +94,41 @@
   form.addEventListener('change', update);
   update();
 
+  // E-postfeltet sier fra når gjesten forlater det med en ugyldig adresse, og slutter med det
+  // så snart adressen er rettet. Et tomt felt gir ingen melding; det dekkes av teksten ved knappen.
+  const emailField = form.elements.email;
+  const emailError = document.getElementById('svar-epost-feil');
+  function checkEmail(leaving) {
+    const bad = emailField.value.trim() !== '' && !emailField.checkValidity();
+    if (!bad) emailError.hidden = true;
+    else if (leaving) emailError.hidden = false;
+    emailField.classList.toggle('is-invalid', !emailError.hidden);
+  }
+  if (emailError) {
+    emailField.addEventListener('blur', function () { checkEmail(true); });
+    emailField.addEventListener('input', function () { checkEmail(false); });
+  }
+
+  // «Send svar» er låst til alt som kreves er fylt ut og gyldig. Teksten over knappen sier hvorfor.
+  const sendButton = form.querySelector('button[type="submit"]');
+  const missing = document.getElementById('svar-mangler');
+  let sending = false;
+  function lock() {
+    const ready = form.checkValidity();
+    sendButton.disabled = !ready || sending;
+    if (missing) missing.hidden = ready;
+  }
+  // Lytteren på «change» står etter update(), så feltene er slått av og på før vi sjekker.
+  form.addEventListener('input', lock);
+  form.addEventListener('change', lock);
+  lock();
+
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
     if (!form.reportValidity()) return;
     showError(false);
-    busy(form, true);
+    sending = true;
+    lock();
     const fields = form.elements;
     const coming = fields.attending.value === 'ja';
     const body = {
@@ -130,6 +160,7 @@
     } catch (error) {
       showError(true);
     }
-    busy(form, false);
+    sending = false;
+    lock();
   });
 })();

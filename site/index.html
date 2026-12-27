@@ -14,12 +14,12 @@
   <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=cormorant-garamond:400,400i,500|inter:400,500&display=swap">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=14">
   <script src="reload.js?v=1" defer></script>
-  <script src="i18n.js?v=14" defer></script>
+  <script src="i18n.js?v=16" defer></script>
   <script src="maps.js?v=4" defer></script>
   <script src="hotel.js?v=1" defer></script>
-  <script src="rsvp.js?v=3" defer></script>
+  <script src="rsvp.js?v=5" defer></script>
   <script src="track.js?v=1" defer></script>
   <!-- Besøksteller uten informasjonskapsler (GoatCounter) -->
   <script data-goatcounter="https://jaf111.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -508,17 +508,18 @@
             <div class="rsvp__row">
               <label class="rsvp__field">
                 <span data-i18n="rsvp.first">Fornavn</span>
-                <input name="first" type="text" autocomplete="given-name" maxlength="80" required>
+                <input name="first" type="text" autocomplete="given-name" maxlength="80" pattern=".*\S.*" required>
               </label>
               <label class="rsvp__field">
                 <span data-i18n="rsvp.last">Etternavn</span>
-                <input name="last" type="text" autocomplete="family-name" maxlength="80" required>
+                <input name="last" type="text" autocomplete="family-name" maxlength="80" pattern=".*\S.*" required>
               </label>
             </div>
             <label class="rsvp__field">
               <span data-i18n="rsvp.email">E-post</span>
-              <input name="email" type="email" autocomplete="email" maxlength="120" required>
+              <input name="email" type="email" autocomplete="email" maxlength="120" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" required>
             </label>
+            <p data-i18n="rsvp.email.invalid" class="rsvp__status" id="svar-epost-feil" role="alert" hidden>E-postadressen ser ikke gyldig ut.</p>
           </fieldset>
 
           <fieldset class="rsvp__group">
@@ -544,11 +545,11 @@
             <div class="rsvp__row">
               <label class="rsvp__field">
                 <span data-i18n="rsvp.first">Fornavn</span>
-                <input name="plusFirst" type="text" maxlength="80" required>
+                <input name="plusFirst" type="text" maxlength="80" pattern=".*\S.*" required>
               </label>
               <label class="rsvp__field">
                 <span data-i18n="rsvp.last">Etternavn</span>
-                <input name="plusLast" type="text" maxlength="80" required>
+                <input name="plusLast" type="text" maxlength="80" pattern=".*\S.*" required>
               </label>
             </div>
             <p data-i18n="rsvp.food" class="rsvp__sub">Maten</p>
@@ -565,6 +566,7 @@
           <input class="rsvp__trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
 
           <p data-i18n="rsvp.error" class="rsvp__status" data-svar-feil role="alert" hidden>Noe gikk galt, og svaret ble ikke sendt. Prøv igjen om litt.</p>
+          <p data-i18n="rsvp.incomplete" class="rsvp__hint" id="svar-mangler">Fyll ut alle feltene over for å sende svaret.</p>
           <p class="rsvp__actions"><button data-i18n="rsvp.send" class="button" type="submit">Send svar</button></p>
         </form>
 

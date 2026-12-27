@@ -700,10 +700,13 @@ h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
 .section .rsvp__status { margin: 0; color: var(--accent); }
 .section .rsvp__thanks { color: var(--ink); text-align: center; }
 .rsvp__thanks:focus { outline: none; }
-.rsvp .button:disabled { opacity: 0.6; cursor: progress; }
+.rsvp .button:disabled,
+.rsvp .button:disabled:hover { opacity: 0.45; cursor: not-allowed; background: var(--accent); border-color: var(--accent); }
+.section .rsvp__hint { margin: 0; font-size: 0.85rem; }
 .rsvp__trap { position: absolute; left: -100vw; width: 1px; height: 1px; opacity: 0; }
 
 /* Skiller delene i svarskjemaet tydelig fra hverandre */
 .rsvp__form > .rsvp__group + .rsvp__group { padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .rsvp__group--inner { margin-top: 0.4rem; padding: 1rem; border: 1px solid var(--line); border-radius: 3px; }
 .section .rsvp__sub { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+.rsvp__field input.is-invalid { border-color: var(--accent); }
